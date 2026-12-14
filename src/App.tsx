@@ -38,9 +38,9 @@ const App: React.FC = () => {
   };
 
   return (
-    <Box className="App">
-      <Box sx={{ mb: 5, display: 'flex', alignItems: 'center', gap: 2 }}>
-        <span style={{ display: 'inline-block', verticalAlign: 'middle' }}>
+    <Box component="main" className="App lab-shell">
+      <Box component="header" className="lab-header">
+        <span aria-hidden="true" style={{ display: 'inline-block', verticalAlign: 'middle' }}>
           <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
             <circle cx="20" cy="20" r="18" fill="#1976d2" />
             <circle cx="10" cy="10" r="4" fill="#fff" stroke="#1976d2" strokeWidth="2"/>
@@ -52,16 +52,16 @@ const App: React.FC = () => {
             <text x="50%" y="62%" textAnchor="middle" fill="#1976d2" fontSize="16" fontWeight="bold" dy=".3em">A</text>
           </svg>
         </span>
-        <Box sx={{ fontWeight: 800, fontSize: 28, color: '#1976d2', letterSpacing: 1 }}>
-          Amino Aligner
-        </Box>
-        <Box sx={{ flex: 1 }} />
-        <Select value={lang} onChange={handleLangChange} size="small" sx={{ minWidth: 110, fontWeight: 600 }} >
+        <div className="lab-brand">
+          <span className="lab-eyebrow">SEQUENCE WORKBENCH</span>
+          <h1>Amino Aligner</h1>
+        </div>
+        <Select value={lang} onChange={handleLangChange} size="small" inputProps={{ 'aria-label': lang === 'ru' ? 'Язык интерфейса' : 'Interface language' }} >
           <MenuItem value="ru">Русский</MenuItem>
           <MenuItem value="en">English</MenuItem>
         </Select>
       </Box>
-      <Paper elevation={2} sx={{ p: { xs: 2, sm: 3 }, borderRadius: 3, maxWidth: 600, mx: 'auto', mb: 4 }}>
+      <Paper elevation={0} className="lab-panel">
         <form onSubmit={handleSubmit(onSubmit)} autoComplete="off">
           <Controller
             name="seq1"
@@ -125,7 +125,7 @@ const App: React.FC = () => {
         </form>
       </Paper>
       {alignment && (
-        <Paper elevation={1} sx={{ p: { xs: 1, sm: 2 }, borderRadius: 3, maxWidth: 600, mx: 'auto', mb: 2 }} ref={alignmentRef}>
+        <Paper elevation={0} className="lab-panel lab-result" ref={alignmentRef}>
           <AlignmentView
             seq1={alignment.seq1}
             seq2={alignment.seq2}
