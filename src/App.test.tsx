@@ -1,9 +1,10 @@
-import React from 'react';
 import { render, screen } from '@testing-library/react';
+import './i18n';
 import App from './App';
 
-test('renders learn react link', () => {
+test('shows the workbench with two empty inputs and a disabled submit action', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Amino Aligner' })).toBeVisible();
+  expect(screen.getAllByRole('textbox')).toHaveLength(2);
+  expect(screen.getByRole('button')).toBeDisabled();
 });

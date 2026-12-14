@@ -11,3 +11,34 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
+:root {
+  color-scheme: light;
+  background: #eaf0f3;
+  color: #172936;
+}
+body { background: linear-gradient(155deg,#dce8ee,#f4f6f7 65%); min-height: 100vh; }
+.lab-shell { max-width: 860px; padding: clamp(16px, 4vw, 44px); margin-inline: auto; }
+.lab-header {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center;
+  gap: 12px; padding-bottom: 15px; border-bottom: 1px solid #aebfc8; margin-bottom: 20px;
+}
+.lab-header svg { width: 36px; height: 36px; }
+.lab-brand h1 { margin: 3px 0 0; color: #183143; font-size: clamp(23px, 5vw, 43px); letter-spacing: -.05em; line-height: 1.05; }
+.lab-eyebrow { font: 700 10px/1.35 ui-monospace, monospace; color: #345b6e; letter-spacing: .13em; }
+.lab-header .MuiSelect-select { min-width: 62px; color: #172936; }
+.lab-shell .lab-panel {
+  background: #fff; border: 1px solid #b1c2cc; border-left: 4px solid #34657b;
+  padding: clamp(16px, 4vw, 28px); border-radius: 12px; margin-bottom: 18px; min-width: 0;
+  box-shadow: 0 8px 26px #18314312;
+}
+.lab-shell .lab-result { border-left-color: #1d7f72; overflow-x: auto; }
+.lab-panel .MuiButton-containedPrimary:not(.Mui-disabled) { background: #285d78; }
+.lab-panel .MuiButton-containedPrimary:not(.Mui-disabled):hover { background: #1d4961; }
+.lab-panel :is(button,input,[role=combobox]):focus-visible { outline: 2px solid #155978; outline-offset: 3px; }
+@media (max-width: 400px) {
+  .lab-header { grid-template-columns: minmax(0,1fr) auto; gap: 8px; }
+  .lab-header > span:first-child { display: none !important; }
+  .lab-header .MuiSelect-select { min-width: 0; padding-left: 8px; }
+  .lab-eyebrow { letter-spacing: .08em; }
+}
